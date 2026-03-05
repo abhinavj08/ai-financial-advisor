@@ -1,0 +1,22 @@
+import streamlit as st
+from financial_analysis import analyze_finances
+from gemini_module import get_ai_advice
+
+st.title("AI Financial Advisor")
+
+st.write("Enter your financial details")
+
+income = st.number_input("Monthly Income (₹)")
+expenses = st.number_input("Monthly Expenses (₹)")
+savings = st.number_input("Current Savings (₹)")
+debt = st.number_input("Total Debt (₹)")
+
+if st.button("Analyze Finances"):
+    result = analyze_finances(income, expenses, savings, debt)
+    advice = get_ai_advice(result)
+
+    st.subheader("Financial Analysis")
+    st.write(result)
+
+    st.subheader("AI Financial Advice")
+    st.write(advice)

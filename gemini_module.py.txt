@@ -1,0 +1,18 @@
+import google.generativeai as genai
+
+genai.configure(api_key="YOUR_GEMINI_API_KEY")
+
+def get_ai_advice(financial_data):
+
+    model = genai.GenerativeModel("gemini-1.5-flash")
+
+    prompt = f"""
+    Give financial advice based on the following financial data:
+    {financial_data}
+
+    Suggest budgeting tips, saving strategies, and investment ideas.
+    """
+
+    response = model.generate_content(prompt)
+
+    return response.text

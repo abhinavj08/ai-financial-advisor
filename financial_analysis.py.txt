@@ -1,0 +1,16 @@
+def analyze_finances(income, expenses, savings, debt):
+
+    if income == 0:
+        return {"Error": "Income cannot be zero"}
+
+    savings_rate = round((savings / income) * 100, 2)
+    expense_ratio = round((expenses / income) * 100, 2)
+
+    return {
+        "Income": income,
+        "Expenses": expenses,
+        "Savings": savings,
+        "Debt": debt,
+        "Savings Rate (%)": savings_rate,
+        "Expense Ratio (%)": expense_ratio
+    }
